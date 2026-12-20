@@ -33,32 +33,6 @@
 
 ---
 
-## Overview
-
-Controlling physics-based humanoids from natural language requires reconciling high-level textual semantics with low-level motor actuation. **MIND** is an end-to-end diffusion framework that models **multi-scale behavioral intent** in a compact, leakage-free causal latent space to bridge language and motor control:
-
-- **Intent Variational Autoencoder (Intent VAE, Sec. 3.2):** A causal 1D convolutional VAE (`latent_dim=32`, 4&times; temporal downsampling, `window_size=16`) that compresses 16 frames of 358-dim humanoid states into 4 causal intent tokens without future leakage.
-- **Text Adapter (Sec. 3.3):** A lightweight 2-layer Transformer adapter over frozen CLIP `ViT-L/14@336px` 77-token features producing shared text conditioning tokens $c$.
-- **Holistic Intent Predictor (HIP, Sec. 3.3b):** Predicts sequence-level intent $Z_{\mathrm{H}} = \mathcal{E}(S_{1:N})$ from text alone, supplying global planning features $F_{\mathrm{H}}$ to both IIP and ADiT.
-- **Immediate Intent Predictor (IIP, Sec. 3.3c):** Conditions on encoded state history $Z_{\mathrm{hist},t} = \mathcal{E}(H_t)$, text tokens $c$, and holistic features $F_{\mathrm{H}}$ to resolve local phase ambiguity and anticipate short-horizon intent $Z_{\mathrm{I},t}$.
-- **Action Diffusion Transformer (ADiT, Sec. 3.4):** Applies dual-path history conditioning over raw 16-frame state history $H_t$ alongside multi-scale intent guidance $(F_{\mathrm{H}}, F_{\mathrm{I},t})$ and text tokens $c$ to jointly denoise 4-step 69-DoF motor action chunks $\hat{A}_t$ with classifier-free guidance (`CFG = 3.5`).
-
-<p align="center">
-  <img src="assets/fig2_framework.png" width="92%" alt="MIND Framework Overview"/>
-</p>
-<p align="center">
-  <em><strong>Framework overview (Fig. 2).</strong> Joint diffusion over holistic intent (HIP), immediate intent (IIP), and motor action chunks (ADiT) for closed-loop physics-based humanoid control.</em>
-</p>
-
-<p align="center">
-  <img src="assets/fig3_multiscale_intent.png" width="82%" alt="Multi-Scale Intent Prediction"/>
-</p>
-<p align="center">
-  <em><strong>Multi-scale intent prediction (Fig. 3).</strong> Frozen Intent VAE encoder supervises HIP and IIP while dual-path raw state history preserves control fidelity.</em>
-</p>
-
----
-
 ## Repository Structure
 
 ```text
