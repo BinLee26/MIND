@@ -1,0 +1,34 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+MUJOCO_LOG.TXT
+
+# Data, checkpoints, and experiment outputs (anchored to repo root so package dirs like mind/data/ are tracked!)
+/data/
+/checkpoints/
+/outputs/
+/runs/
+/wandb/
+*.ckpt
+*.pth
+*.pt
+*.pkl
+*.lmdb
+*.mdb
+*.npy
+*.npz
+*.mp4
+*.gif
+*.log

@@ -1,0 +1,93 @@
+# MIND: Multi-Scale Intent Diffusion for Text-Driven Physics-Based Humanoid Control
+# Canonical configuration:
+#   - Intent VAE:       32-dim latent, 4x temporal downsampling, window_size=16 (4 latent tokens)
+#   - Text Adapter:     2-layer Transformer on frozen CLIP ViT-L/14@336px 77-token features (CFG=3.5)
+#   - HIP (M_H):        6-layer Holistic Intent Predictor (sequence-level latent intent)
+#   - IIP (M_I):        6-layer Immediate Intent Predictor (short-horizon latent intent)
+#   - ADiT (M_A):       6-layer Action Diffusion Transformer (raw 16-frame history + HIP + IIP -> 4x69 actions)
+
+_target_: mind.workspace.MINDWorkspace
+
+dataset:
+  _target_: mind.data.lmdb_dataset.MINDLMDBDataset
+  motion_path: data/lmdb_mind/motion.lmdb
+  text_path: data/lmdb_mind/text.lmdb
+  obs_scale_path: data/lmdb_mind/state
+  raw_obs_scale_path: data/lmdb_mind/raw_state
+  action_scale_path: data/lmdb_mind/action
+  obs_length: 4
+  action_length: 4
+
+dataloader:
+  batch_size: 448
+  num_workers: 8
+  persistent_workers: false
+  pin_memory: true
+  shuffle: true
+  drop_last: true
+
+ema:
+  _target_: mind.utils.ema_model.EMAModel
+  inv_gamma: 1.0
+  max_value: 0.9999
+  min_value: 0.0
+  power: 0.75
+  update_after_step: 0
+
+optimizer:
+  betas:
+    - 0.9
+    - 0.999
+  lr: 0.0001
+  weight_decay: 0.00002
+
+policy:
+  _target_: mind.model.mind_policy.MINDPolicy
+  guidance_scale: 3.5
+  model:
+    _target_: mind.model.mind_transformer.MINDTransformer
+    action_dim: 69
+    horizon: 8
+    T_obs: 4
+    T_raw_obs: 16
+    T_action: 4
+    obs_dim: 32
+    raw_obs_dim: 358
+    n_layer: 6
+    n_head: 8
+    n_emb: 768
+    p_drop_attn: 0.1
+    training: true
+    adapter_layers: 2
+    adapter_num_head: 8
+    clip_dim: 768
+
+  noise_scheduler:
+    _target_: diffusers.schedulers.scheduling_ddpm.DDPMScheduler
+    beta_end: 0.02
+    beta_schedule: squaredcos_cap_v2
+    beta_start: 0.0001
+    clip_sample: true
+    num_train_timesteps: 100
+    prediction_type: sample
+    variance_type: fixed_small
+
+  dummy_text_path: data/dummy_text.pkl
+
+training:
+  save_checkpoint_every: 10
+  debug: false
+  logging: true
+  use_ema: true
+  lr_scheduler: cosine
+  lr_warmup_steps: 5000
+  num_epochs: 3000
+  rollout_every: 25
+  seed: 2025
+  tqdm_interval_sec: 1.0
+  resume: false
+  resume_path: ""
+
+hydra:
+  run:
+    dir: outputs/train_mind

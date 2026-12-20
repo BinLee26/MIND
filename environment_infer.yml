@@ -1,0 +1,13 @@
+name: mind-infer
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pip
+  - pytorch=2.0.1
+  - pytorch-cuda=11.8
+  - pip:
+      - -r requirements_infer.txt

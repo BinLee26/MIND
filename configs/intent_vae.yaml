@@ -1,0 +1,28 @@
+# Intent Variational Autoencoder (Section 3.2 of MIND)
+# 358-dim humanoid state -> 32-dim causal latent with 4x temporal downsampling (ws=16 -> 4 tokens)
+
+data_root: data/intent_vae_data
+state_dim: 358
+latent_dim: 32
+hidden_size: 1024
+down_t: 2
+stride_t: 2
+depth: 3
+dilation_growth_rate: 3
+window_size: 16
+
+batch_size: 64
+num_workers: 8
+lr: 5.0e-5
+weight_decay: 0.0
+warm_up_iter: 1000
+total_iter: 2000000
+lr_scheduler: [1900000]
+gamma: 0.05
+pos_rot_loss: 5.0
+
+out_dir: outputs/intent_vae
+exp_name: intent_vae_32dim_ws16_ds4
+print_iter: 100
+eval_iter: 2000
+seed: 123

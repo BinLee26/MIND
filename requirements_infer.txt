@@ -1,0 +1,36 @@
+# Closed-loop Isaac Gym + PHC inference dependencies (Python 3.8 + Isaac Gym Preview 4)
+# Prerequisites (install before this file):
+#   1. PyTorch compatible with Isaac Gym Preview 4 (e.g. torch==1.13.1+cu117 or torch==2.0.1+cu118)
+#   2. NVIDIA Isaac Gym Preview 4: `cd isaacgym/python && pip install -e .`
+
+diffusers==0.32.1
+hydra-core==1.2.0
+omegaconf==2.3.0
+einops==0.8.0
+dill==0.3.9
+numpy==1.23.3
+scipy==1.10.1
+tqdm>=4.66.0
+pyyaml
+easydict
+joblib>=1.2.0
+termcolor
+lxml
+gym
+rl-games==1.1.4
+mujoco
+numpy-stl
+scikit-image
+scikit-learn
+opencv-python==4.6.0.66
+imageio
+imageio-ffmpeg
+torchgeometry
+human_body_prior
+open3d
+ftfy
+regex
+git+https://github.com/openai/CLIP.git
+git+https://github.com/ZhengyiLuo/smplx.git@master
+git+https://github.com/ZhengyiLuo/SMPLSim.git@master
+git+https://github.com/mattloper/chumpy
