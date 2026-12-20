@@ -59,21 +59,6 @@ Controlling physics-based humanoids from natural language requires reconciling h
 
 ---
 
-## Paper-to-Code Module Mapping
-
-| Paper Component | Section / Eq. | Symbol | Code Path | Class / Function |
-| :--- | :---: | :---: | :--- | :--- |
-| **Intent VAE** (Encoder / Decoder) | Sec. 3.2, Eq. (1) | $\mathcal{E}_\phi, \mathcal{D}_\psi$ | `intent_vae/models/intent_vae.py`<br>`intent_vae/models/causal_conv.py` | `IntentVAE`, `IntentVAECore`<br>`CausalConvEncoder`, `CausalConvDecoder` |
-| **Text Adapter** (CLIP 77-token) | Sec. 3.3 | $c$ | `mind/model/text_adapter.py`<br>`mind/utils/clip_wrapper.py` | `TextAdapter`<br>`load_clip`, `encode_text_tokens` |
-| **Holistic Intent Predictor (HIP)** | Sec. 3.3b, Eq. (3) | $\mathcal{M}_{\mathrm{H}}, \mathcal{P}_{\mathrm{H}}$ | `mind/model/hip.py` | `HolisticIntentPredictor`, `HIPBlock` |
-| **Immediate Intent Predictor (IIP)** | Sec. 3.3c, Eq. (4)–(5) | $\mathcal{M}_{\mathrm{I}}, \mathcal{P}_{\mathrm{I}}$ | `mind/model/iip.py` | `ImmediateIntentPredictor`, `IIPBlock` |
-| **Action Diffusion Transformer (ADiT)** | Sec. 3.4, Eq. (6) | $\mathcal{M}_{\mathrm{A}}$ | `mind/model/adit.py` | `ActionDiffusionTransformer`, `ADiTBlock` |
-| **Unified Diffusion Backbone** | Sec. 3.3–3.4 | $(\mathcal{M}_{\mathrm{H}}, \mathcal{M}_{\mathrm{I}}, \mathcal{M}_{\mathrm{A}})$ | `mind/model/mind_transformer.py` | `MINDTransformer` |
-| **Diffusion Policy (Train + CFG Infer)** | Sec. 3.3a, Eq. (2) | $\mathcal{L}_{\mathrm{MIND}}$, CFG | `mind/model/mind_policy.py` | `MINDPolicy` |
-| **Closed-Loop Physics Rollout** | Sec. 4 | Isaac Gym + PHC | `phc/learning/mind_player.py`<br>`phc/run_hydra.py` | `MINDPlayerContinuous` |
-
----
-
 ## Repository Structure
 
 ```text
